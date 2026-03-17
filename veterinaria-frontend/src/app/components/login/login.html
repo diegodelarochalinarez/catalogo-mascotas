@@ -1,0 +1,28 @@
+<div style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc;">
+  <h2>Iniciar Sesión</h2>
+  @if (errorMensaje) {
+    <div class="error-texto">
+      {{ errorMensaje }}
+    </div>
+  }
+
+  <form [formGroup]="loginForm" (ngSubmit)="ingresar()">
+    <div style="margin-bottom: 15px;">
+      <label >Usuario:</label>
+      <input type="text" formControlName="usuario">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label>Contraseña:</label>
+      <input type="password" formControlName="contrasena">
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid" style="width: 100%; padding: 10px;">
+      Entrar
+    </button>
+  </form>
+
+  <p style="text-align: center; margin-top: 15px;">
+  <a routerLink="/registro">Registrarse</a>
+  </p>
+</div>

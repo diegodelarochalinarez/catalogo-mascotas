@@ -1,0 +1,31 @@
+<div style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc;">
+  <h2>Crear Cuenta</h2>
+
+  <form [formGroup]="registroForm" (ngSubmit)="registrar()">
+    <div style="margin-bottom: 15px;">
+      <label>Usuario:</label><br>
+      <input type="text" formControlName="usuario" style="width: 100%;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label>Contraseña:</label><br>
+      <input type="password" formControlName="contrasena" style="width: 100%;">
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label>Confirmar Contraseña:</label><br>
+      <input type="password" formControlName="confirmarContrasena" style="width: 100%;">
+      <small *ngIf="registroForm.get('confirmarContrasena')?.hasError('noCoinciden')" style="color: red;">
+        Las contraseñas no coinciden.
+      </small>
+    </div>
+
+    <button type="submit" [disabled]="registroForm.invalid" style="width: 100%; padding: 10px;">
+      Registrarse
+    </button>
+  </form>
+
+  <p style="text-align: center; margin-top: 15px;">
+  <a routerLink="/login">Iniciar sesión</a>
+  </p>
+</div>

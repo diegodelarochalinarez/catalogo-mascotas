@@ -1,0 +1,72 @@
+<div class="contenedor-principal">
+  <div class="header-panel">
+    <h2>Catálogo de Mascotas Registradas</h2>
+    <button class="btn-logout" (click)="cerrarSesion()">Cerrar Sesión</button>
+  </div>
+  <div class="panel-filtros">
+    <div>
+      <label>Buscar por Nombre:</label>
+      <input type="text" [(ngModel)]="filtroNombre" (input)="aplicarFiltros()">
+    </div>
+    
+    <div>
+      <label>Buscar por Enfermedad:</label>
+      <input type="text" [(ngModel)]="filtroEnfermedad" (input)="aplicarFiltros()">
+    </div>
+
+    <div>
+      <label>Fecha de Ingreso:</label>
+      <input type="date" [(ngModel)]="filtroFecha" (change)="aplicarFiltros()">
+    </div>
+
+    <div class="actions-row">
+      <button (click)="cargarMascotas()" style="margin-right: 10px;">
+        Recargar
+      </button>
+
+      <button class="btn-agregar" [routerLink]="['/agregar-mascota']">
+        Agregar Mascota
+      </button>
+    </div>
+  </div>
+
+  <table class="table-mascotas">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Dueño</th>
+        <th>Enfermedad</th>
+        <th>Edad</th>
+        <th>Fecha de Ingreso</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      @for (mascota of mascotasFiltradas; track mascota.id) {
+        <tr>
+          <td>{{ mascota.nombre }}</td>
+          <td>{{ mascota.nombreDueno }}</td>
+          <td>{{ mascota.enfermedad }}</td>
+          <td><span class="small-note">{{ mascota.edad }} años</span></td>
+          <td>{{ mascota.fechaIngreso | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <button class="btn-edit" [routerLink]="['/editar-mascota', mascota.id]" [state]="{ mascotaEdit: mascota }">
+              Editar
+            </button>
+            <button class="btn-delete" (click)="eliminar(mascota.id!)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" style="text-align: center; color: var(--muted); padding: 20px;">
+            No se encontraron mascotas que coincidan con la búsqueda.
+          </td>
+        </tr>
+      }
+
+    </tbody>
+  </table>
+</div>

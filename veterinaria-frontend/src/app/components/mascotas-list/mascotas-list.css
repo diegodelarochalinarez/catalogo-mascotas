@@ -1,0 +1,97 @@
+
+.contenedor-principal {
+  max-width: 980px;
+  margin: 20px auto;
+  padding: 18px;
+  color: #222;
+  border-radius: 8px;
+}
+
+.contenedor-principal h2 {
+  color: var(--accent);
+  margin: 0 0 14px 0;
+  font-size: 1.15rem;
+}
+
+.header-panel {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  justify-content: space-between;
+}
+
+.panel-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.panel-filtros label {
+  font-size: 0.85rem;
+  margin-right: 6px;
+}
+
+.panel-filtros input {
+  padding: 8px 10px;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.actions-row {
+  margin-left: auto;
+}
+
+.table-mascotas {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.table-mascotas th,
+.table-mascotas td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid;
+}
+
+.btn-agregar {
+  background-color: #b2ff9a;
+  border: 1px solid #000000;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-agregar:hover {
+  background: #81ec61;
+  color: #000000;
+}
+
+.btn-edit {
+  background: transparent;
+  border: 1px solid #000000;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.btn-edit:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.btn-delete {
+  background: transparent;
+  border: 1px solid #ff0000;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background: #ff0000;
+  color: #ffffff;
+}

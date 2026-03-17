@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: veterinaria
+      POSTGRES_USER: diego
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U diego -d veterinaria"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./veterinaria-backend
+    container_name: spring-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/veterinaria
+      SPRING_DATASOURCE_USERNAME: diego
+      SPRING_DATASOURCE_PASSWORD: password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      JWT_SECRET: f7ca8da596edd5fc8dbfae5fbaf44734
+      JWT_EXPIRATION: 3600000
+    depends_on: 
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./veterinaria-frontend
+    container_name: angular-frontend
+    ports:
+      - "4200:80" 
+    depends_on:
+      - backend

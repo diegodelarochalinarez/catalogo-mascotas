@@ -1,0 +1,85 @@
+<form [formGroup]="mascotasForm" (ngSubmit)="guardar()" class="formulario-estilos">
+  
+  <div class="campo">
+    <label>Nombre de la Mascota:</label>
+    <input formControlName="nombre" type="text">
+    
+    @if (mascotasForm.get('nombre')?.invalid && mascotasForm.get('nombre')?.touched) {
+      <div class="error-texto" style="color: red; font-size: 12px;">
+        @if (mascotasForm.get('nombre')?.hasError('required')) {
+          <span>El nombre es obligatorio.</span>
+        }
+        @if (mascotasForm.get('nombre')?.hasError('pattern')) {
+          <span>Solo se permiten letras.</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="campo">
+    <label>Dueño:</label>
+    <input formControlName="nombreDueno" type="text">
+
+    @if (mascotasForm.get('nombreDueno')?.invalid && mascotasForm.get('nombreDueno')?.touched) {
+      <div class="error-texto" style="color: red; font-size: 12px;">
+        @if (mascotasForm.get('nombreDueno')?.hasError('required')) {
+          <span>El nombre del dueño es obligatorio.</span>
+        }
+        @if (mascotasForm.get('nombreDueno')?.hasError('pattern')) {
+          <span>Solo se permiten letras.</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="campo">
+    <label>Enfermedad:</label>
+    <input formControlName="enfermedad" type="text">
+
+    @if (mascotasForm.get('enfermedad')?.invalid && mascotasForm.get('enfermedad')?.touched) {
+      <div class="error-texto" style="color: red; font-size: 12px;">
+        @if (mascotasForm.get('enfermedad')?.hasError('required')) {
+          <span>La enfermedad es obligatoria.</span>
+        }
+        @if (mascotasForm.get('enfermedad')?.hasError('pattern')) {
+          <span>Solo se permiten letras.</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="campo">
+    <label>Edad:</label>
+    <input formControlName="edad" type="number">
+
+    @if (mascotasForm.get('edad')?.invalid && mascotasForm.get('edad')?.touched) {
+      <div class="error-texto" style="color: red; font-size: 12px;">
+        @if (mascotasForm.get('edad')?.hasError('required')) {
+          <span>La edad es obligatoria.</span>
+        }
+        @if (mascotasForm.get('edad')?.hasError('min')) {
+          <span>La edad no puede ser negativa.</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="campo">
+    <label>Fecha de Ingreso:</label>
+    <input formControlName="fechaIngreso" type="date">
+
+    @if (mascotasForm.get('fechaIngreso')?.invalid && mascotasForm.get('fechaIngreso')?.touched) {
+      <div class="error-texto" style="color: red; font-size: 12px;">
+        @if (mascotasForm.get('fechaIngreso')?.hasError('required')) {
+          <span>La fecha de ingreso es obligatoria.</span>
+        }
+      </div>
+    }
+
+    @if (mascotaActualId) {
+      <small style="color: gray; display: block; margin-top: 4px;">La fecha no se puede modificar.</small>
+    }
+  </div>
+
+  <button type="submit" [disabled]="mascotasForm.invalid">Agregar Mascota</button>
+</form>
